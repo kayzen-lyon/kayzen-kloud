@@ -11,9 +11,9 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$props = Join-Path $PSScriptRoot "..	elegram-api.local.props"
+$props = Join-Path $PSScriptRoot "..\telegram-api.local.props"
 if (-not (Test-Path $props)) { throw "telegram-api.local.props absent : l'application ne pourrait pas se connecter à Telegram (voir README)." }
-if (-not (Test-Path (Join-Path $PSScriptRoot "..endor\Dokan_x64.msi"))) {
+if (-not (Test-Path (Join-Path $PSScriptRoot "..\vendor\Dokan_x64.msi"))) {
     Write-Host "vendor\Dokan_x64.msi absent : l'installateur ne contiendra pas le pilote (lancez tools\get-dokan.ps1)." -ForegroundColor Yellow
 }
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"; $env:AVALONIA_TELEMETRY_OPTOUT = "1"; $env:DOTNET_NOLOGO = "1"
