@@ -12,3 +12,6 @@ tools/Kayzen.Kloud.Setup/payload.zip
 telegram-api.local.props
 # Pilote Dokany téléchargé par tools/get-dokan.ps1 (vérifié par SHA-256).
 vendor/
+
+# Cache local de wrangler (Cloudflare)
+.wrangler/
