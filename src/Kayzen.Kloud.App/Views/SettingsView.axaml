@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+             x:Class="Kayzen.Kloud.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+  <StackPanel Spacing="24">
+    <TextBlock Classes="h1" Text="Réglages" />
+
+    <Border Classes="glass">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h3" Text="Lecteur" />
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="Lettre du lecteur" />
+          <ComboBox ItemsSource="{Binding Letters}" SelectedItem="{Binding DriveLetter}" MinWidth="120" />
+        </StackPanel>
+        <CheckBox IsChecked="{Binding MountAtStartup}" Content="Monter le lecteur au lancement de Kayzen Kloud" />
+        <CheckBox IsChecked="{Binding StartWithWindows}" Content="Lancer Kayzen Kloud avec Windows (dans la zone de notification)" />
+      </StackPanel>
+    </Border>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h3" Text="Cache local" />
+        <TextBlock Classes="body" TextWrapping="Wrap"
+                   Text="Les morceaux de fichiers déjà lus sont gardés sur ce PC pour les rouvrir sans les retélécharger." />
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="Taille maximale" />
+          <ComboBox ItemsSource="{Binding CacheSizes}" SelectedItem="{Binding CacheSize}" MinWidth="120">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:CacheChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+        <CheckBox IsChecked="{Binding Preload}" Content="Télécharger à l'avance la suite des fichiers ouverts (lecture vidéo plus fluide)" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Classes="secondary" Content="Vider le cache" Command="{Binding ClearCacheCommand}" IsEnabled="{Binding !IsBusy}" />
+          <TextBlock Classes="caption" Text="{Binding CacheUsage}" VerticalAlignment="Center" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h3" Text="Apparence" />
+        <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" MinWidth="200">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ThemeChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+    </Border>
+
+    <StackPanel Orientation="Horizontal" Spacing="16">
+      <Button Classes="primary" Content="Enregistrer" Command="{Binding SaveCommand}" IsEnabled="{Binding !IsBusy}" />
+      <TextBlock Classes="body" Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Border Classes="card">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h3" Text="Compte" />
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="Se déconnecter retire ce PC de votre compte Telegram. Vos fichiers restent dans vos canaux privés." />
+        <Button Classes="secondary" Content="Se déconnecter…" Command="{Binding AskLogoutCommand}" IsVisible="{Binding !IsConfirmingLogout}" />
+        <StackPanel Spacing="12" IsVisible="{Binding IsConfirmingLogout}">
+          <TextBlock Classes="strong" Text="{Binding LogoutWarning}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="primary" Content="Confirmer la déconnexion" Command="{Binding LogoutCommand}" IsEnabled="{Binding !IsBusy}" />
+            <Button Classes="ghost" Content="Annuler" Command="{Binding CancelLogoutCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

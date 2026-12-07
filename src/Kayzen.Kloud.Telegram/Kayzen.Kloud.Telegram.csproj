@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Accès à Telegram (API officielle MTProto via WTelegramClient) : connexion, canaux privés, envoi et lecture des fichiers. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WTelegramClient" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kayzen.Kloud.Core\Kayzen.Kloud.Core.csproj" />
+  </ItemGroup>
+
+</Project>

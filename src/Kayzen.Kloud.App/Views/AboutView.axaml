@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+             x:Class="Kayzen.Kloud.App.Views.AboutView"
+             x:DataType="vm:AboutViewModel">
+
+  <StackPanel Spacing="24">
+    <StackPanel Orientation="Horizontal" Spacing="20">
+      <Image Source="avares://Kayzen Kloud/Assets/Brand/kayzen-kloud-mark.png" Width="72" Height="72" />
+      <StackPanel VerticalAlignment="Center" Spacing="2">
+        <TextBlock Classes="h1" Text="Kayzen Kloud" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="body" Text="Version" />
+          <TextBlock Classes="body" Text="{Binding Version}" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h3" Text="Confidentialité" />
+        <TextBlock Classes="body" TextWrapping="Wrap"
+                   Text="Kayzen Kloud se connecte directement à Telegram depuis ce PC. Aucun serveur Kayzen, aucune mesure d'audience, aucune publicité. Votre session est chiffrée avec votre compte Windows et ne quitte pas ce PC." />
+        <TextBlock Classes="body" TextWrapping="Wrap"
+                   Text="Vos fichiers sont stockés dans des canaux privés de votre compte : leur conservation dépend de Telegram et de ses conditions d'utilisation." />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Classes="secondary" Content="Ouvrir le dossier des données" Command="{Binding OpenDataFolderCommand}" />
+          <Button Classes="ghost" Content="Ouvrir le journal" Command="{Binding OpenLogCommand}" />
+        </StackPanel>
+        <TextBlock Classes="caption" Text="{Binding DataFolder}" />
+      </StackPanel>
+    </Border>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="h3" Text="Licences" />
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="Kayzen Kloud : Functional Source License 1.1 (FSL-1.1-ALv2)." />
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="Composants : Avalonia (MIT), CommunityToolkit.Mvvm (MIT), WTelegramClient (MIT), DokanNet (MIT), pilote Dokany (LGPL), QRCoder (MIT), Microsoft.Data.Sqlite (MIT), polices Outfit et Plus Jakarta Sans (SIL OFL)." />
+        <TextBlock Classes="caption" TextWrapping="Wrap" Text="Kayzen Kloud n'est ni affilié à Telegram ni approuvé par Telegram." />
+      </StackPanel>
+    </Border>
+
+    <Button Classes="ghost" Content="kayzen-lyon.com" Command="{Binding OpenWebsiteCommand}" />
+  </StackPanel>
+</UserControl>

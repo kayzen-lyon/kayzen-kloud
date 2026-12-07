@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+             x:Class="Kayzen.Kloud.App.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+  <Grid ColumnDefinitions="*,*">
+    <!-- Présentation -->
+    <Border Background="{DynamicResource KcHero}">
+      <StackPanel VerticalAlignment="Center" Margin="56" Spacing="20" MaxWidth="440">
+        <Image Source="avares://Kayzen Kloud/Assets/Brand/kayzen-kloud-logo.png" Width="180" HorizontalAlignment="Left"
+               Margin="0,0,0,12" AutomationProperties.Name="Kloud, Cloud Storage by KAYZEN" />
+        <TextBlock Classes="display" Foreground="{StaticResource KcWhite}" Text="Votre Telegram devient un disque." TextWrapping="Wrap" />
+        <TextBlock Classes="lead" Foreground="{StaticResource KcWhiteSoft}" TextWrapping="Wrap"
+                   Text="Kayzen Kloud ajoute un lecteur dans l'Explorateur Windows. Ce que vous y déposez est rangé dans des canaux privés de votre compte Telegram." />
+        <TextBlock Classes="caption" Foreground="{StaticResource KcWhiteSoft}" TextWrapping="Wrap"
+                   Text="Aucun serveur Kayzen : la connexion se fait directement entre ce PC et Telegram." />
+      </StackPanel>
+    </Border>
+
+    <!-- Connexion -->
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="380" Spacing="20">
+      <TextBlock Classes="h1" Text="Connexion à Telegram" />
+
+      <!-- Version compilée sans identifiants d'application Telegram -->
+      <Border Classes="card" IsVisible="{Binding !IsConfigured}">
+        <TextBlock Classes="body" TextWrapping="Wrap"
+                   Text="Cette version de Kayzen Kloud a été compilée sans identifiants d'application Telegram (api_id et api_hash). Consultez le fichier README pour les ajouter." />
+      </Border>
+
+      <StackPanel Spacing="20" IsVisible="{Binding IsConfigured}">
+        <!-- QR code -->
+        <StackPanel Spacing="16" IsVisible="{Binding IsQrMode}">
+          <TextBlock Classes="body" TextWrapping="Wrap"
+                     Text="Sur votre téléphone, ouvrez Telegram › Réglages › Appareils › Connecter un appareil, puis scannez ce code." />
+          <Border Background="{StaticResource KcWhite}" CornerRadius="{StaticResource KcRadiusMd}" Padding="16"
+                  Width="260" Height="260" HorizontalAlignment="Center">
+            <Panel>
+              <Image Source="{Binding QrImage}" IsVisible="{Binding HasQrImage}" RenderOptions.BitmapInterpolationMode="None"
+                     AutomationProperties.Name="QR code de connexion Telegram" />
+              <ProgressBar IsIndeterminate="True" Width="120" IsVisible="{Binding !HasQrImage}" VerticalAlignment="Center" />
+            </Panel>
+          </Border>
+          <Button Classes="ghost" Content="Nouveau QR code" Command="{Binding RefreshQrCommand}" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Téléphone -->
+        <StackPanel Spacing="12" IsVisible="{Binding IsPhoneMode}">
+          <StackPanel Spacing="6" IsVisible="{Binding IsNumberStep}">
+            <TextBlock Classes="label" Text="Numéro de téléphone" />
+            <TextBox Text="{Binding PhoneNumber}" PlaceholderText="+33 6 12 34 56 78" />
+          </StackPanel>
+          <StackPanel Spacing="6" IsVisible="{Binding IsCodeStep}">
+            <TextBlock Classes="label" Text="Code reçu dans l'application Telegram" />
+            <TextBox Text="{Binding Code}" PlaceholderText="12345" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Mot de passe (validation en deux étapes), dans les deux modes -->
+        <StackPanel Spacing="6" IsVisible="{Binding IsPasswordStep}">
+          <TextBlock Classes="label" Text="Mot de passe de votre compte Telegram" />
+          <TextBox Text="{Binding Password}" PasswordChar="●" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="Il est transmis à Telegram uniquement, jamais enregistré." />
+        </StackPanel>
+
+        <Button Classes="primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Content="{Binding SubmitLabel}" Command="{Binding SubmitCommand}" IsEnabled="{Binding !IsBusy}">
+          <Button.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.Or}">
+              <Binding Path="IsPhoneMode" />
+              <Binding Path="NeedsQrPassword" />
+            </MultiBinding>
+          </Button.IsVisible>
+        </Button>
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+        <TextBlock Classes="body" Foreground="{DynamicResource KcPrimary}" Text="{Binding Error}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+        <Button Classes="ghost" HorizontalAlignment="Center" Content="Se connecter avec un numéro de téléphone"
+                Command="{Binding UsePhoneCommand}" IsVisible="{Binding IsQrMode}" />
+        <Button Classes="ghost" HorizontalAlignment="Center" Content="Se connecter avec un QR code"
+                Command="{Binding UseQrCodeCommand}" IsVisible="{Binding IsPhoneMode}" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

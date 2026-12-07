@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+             x:Class="Kayzen.Kloud.App.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+
+  <StackPanel Spacing="24">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="overline" Text="{Binding AccountName}" />
+      <TextBlock Classes="h1" Text="{Binding DriveTitle}" />
+      <TextBlock Classes="lead" Text="{Binding DriveDetail}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <!-- Pilote absent -->
+    <Border Classes="hero" IsVisible="{Binding NeedsDriver}">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h2" Text="Installer le pilote du lecteur" />
+        <TextBlock Classes="lead" TextWrapping="Wrap"
+                   Text="Windows a besoin du pilote libre Dokany pour afficher un lecteur virtuel. L'installation demande l'autorisation administrateur, une seule fois." />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Classes="primary" Content="Installer Dokany" Command="{Binding InstallDriverCommand}"
+                  IsVisible="{Binding CanInstallDriver}" IsEnabled="{Binding !IsInstalling}" />
+          <TextBlock Classes="lead" VerticalAlignment="Center" IsVisible="{Binding !CanInstallDriver}" TextWrapping="Wrap"
+                     Text="Installez Dokany depuis github.com/dokan-dev/dokany, puis relancez Kayzen Kloud." />
+          <ProgressBar IsIndeterminate="True" Width="140" IsVisible="{Binding IsInstalling}" VerticalAlignment="Center" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Actions du lecteur -->
+    <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding IsDriverInstalled}">
+      <Button Classes="primary" Content="Ouvrir le lecteur" Command="{Binding OpenDriveCommand}" IsVisible="{Binding IsMounted}" />
+      <Button Classes="primary" Content="Monter le lecteur" Command="{Binding MountCommand}" IsVisible="{Binding IsNotMounted}" />
+      <Button Classes="secondary" Content="Démonter" Command="{Binding UnmountCommand}" IsVisible="{Binding IsMounted}" />
+    </StackPanel>
+
+    <!-- Chiffres -->
+    <Grid ColumnDefinitions="*,16,*,16,*">
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="Stocké dans Telegram" />
+          <TextBlock Classes="metric" Text="{Binding UsedText}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card" Grid.Column="2">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="Fichiers · dossiers" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="metric" Text="{Binding FilesText}" />
+            <TextBlock Classes="metric" Text="·" Foreground="{DynamicResource KcBody}" />
+            <TextBlock Classes="metric" Text="{Binding FoldersText}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" Grid.Column="4">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="Cache sur ce PC" />
+          <TextBlock Classes="strong" Text="{Binding CacheText}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- Envois -->
+    <Border Classes="glass">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h3" Text="Envois vers Telegram" />
+        <TextBlock Classes="body" Text="{Binding QueueText}" />
+        <StackPanel Spacing="8" IsVisible="{Binding HasTransfer}">
+          <TextBlock Classes="body" Text="{Binding TransferText}" TextTrimming="CharacterEllipsis" />
+          <ProgressBar Value="{Binding TransferProgress}" Maximum="100" />
+        </StackPanel>
+        <TextBlock Classes="caption" Foreground="{DynamicResource KcPrimary}" Text="{Binding TransferError}" TextWrapping="Wrap"
+                   IsVisible="{Binding TransferError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+    </Border>
+
+    <!-- Synchronisation -->
+    <Border Classes="glass">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Button Classes="ghost" Content="Discussions…" Command="{Binding ShowSyncCommand}" />
+          <Button Classes="secondary" Content="Synchroniser maintenant" Command="{Binding SyncNowCommand}" IsEnabled="{Binding !IsSyncing}" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h3" Text="Synchronisation" />
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="body" Text="Dernière :" />
+            <TextBlock Classes="body" Text="{Binding LastSyncText}" />
+          </StackPanel>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <TextBlock Classes="caption" TextWrapping="Wrap"
+               Text="Telegram n'est pas un service de sauvegarde garanti : gardez une autre copie de vos fichiers importants." />
+  </StackPanel>
+</UserControl>

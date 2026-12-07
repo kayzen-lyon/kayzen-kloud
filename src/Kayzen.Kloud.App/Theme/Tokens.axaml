@@ -1,0 +1,97 @@
+<!--
+  Jetons de la charte KAYZEN (docs/DESIGN.md, extraite de https://www.kayzen-lyon.com).
+  Ne pas inventer de couleur, d'ombre ni de rayon hors de cette liste.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Polices du site, intégrées au logiciel (licence SIL OFL) : aucun chargement réseau. -->
+  <FontFamily x:Key="KcOutfit">avares://Kayzen Kloud/Assets/Fonts#Outfit</FontFamily>
+  <FontFamily x:Key="KcJakarta">avares://Kayzen Kloud/Assets/Fonts#Plus Jakarta Sans</FontFamily>
+
+  <!-- Rayons -->
+  <CornerRadius x:Key="KcRadiusSm">12</CornerRadius>
+  <CornerRadius x:Key="KcRadiusMd">16</CornerRadius>
+  <CornerRadius x:Key="KcRadiusLg">24</CornerRadius>
+  <CornerRadius x:Key="KcRadiusPill">9999</CornerRadius>
+
+  <!-- Ombres en couches légères (niveaux 1, 2 et 3 de la charte) -->
+  <BoxShadows x:Key="KcShadowMicro">0 4 12 0 #0F243142, 0 1 3 0 #0A243142</BoxShadows>
+  <BoxShadows x:Key="KcShadowSmall">0 12 36 0 #141F3B61</BoxShadows>
+  <BoxShadows x:Key="KcShadowMedium">0 24 48 -16 #2E243142, 0 4 12 0 #0F243142</BoxShadows>
+
+  <!-- Couleurs invariantes -->
+  <SolidColorBrush x:Key="KcBrand" Color="#B7481F" />
+  <SolidColorBrush x:Key="KcGold" Color="#F3BD49" />
+  <SolidColorBrush x:Key="KcNavyDeep" Color="#132944" />
+  <SolidColorBrush x:Key="KcNavy" Color="#1F3B61" />
+  <SolidColorBrush x:Key="KcSlate" Color="#7D8CA1" />
+  <SolidColorBrush x:Key="KcWhite" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="KcWhiteSoft" Color="#B8FFFFFF" />
+  <SolidColorBrush x:Key="KcWhiteFaint" Color="#1AFFFFFF" />
+  <SolidColorBrush x:Key="KcOverlay" Color="#B81F2937" />
+  <!-- Vert du phénix (logo) : indicateurs positifs. -->
+  <SolidColorBrush x:Key="KcSuccess" Color="#31A560" />
+
+  <!-- Icônes de la barre latérale (dessins Kayzen, grille 24 × 24). -->
+  <StreamGeometry x:Key="IcHome">M3 11 12 3 21 11V21H14V15H10V21H3Z</StreamGeometry>
+  <StreamGeometry x:Key="IcDrive">M3 6H21V18H3Z M5 8V16H19V8Z M15 11H17V13H15Z</StreamGeometry>
+  <StreamGeometry x:Key="IcSync">M12 4A8 8 0 0 1 19.4 9H22L18 13 14 9H17.2A6 6 0 0 0 6.3 9.6L4.5 8.6A8 8 0 0 1 12 4Z M12 20A8 8 0 0 1 4.6 15H2L6 11 10 15H6.8A6 6 0 0 0 17.7 14.4L19.5 15.4A8 8 0 0 1 12 20Z</StreamGeometry>
+  <StreamGeometry x:Key="IcClean">M7 2H17L16 8H8Z M6 9H18L20 22H4Z</StreamGeometry>
+  <StreamGeometry x:Key="IcGauge">M12 4A10 10 0 0 1 22 14H19A7 7 0 0 0 5 14H2A10 10 0 0 1 12 4Z M11 14 16 8 17.5 9.2 12.6 15.2Z</StreamGeometry>
+  <StreamGeometry x:Key="IcTools">M3 3H11V11H3Z M13 3H21V11H13Z M3 13H11V21H3Z M13 13H21V21H13Z</StreamGeometry>
+  <StreamGeometry x:Key="IcBox">M12 2 21 7V17L12 22 3 17V7Z M12 4.3 5.6 7.8 12 11.3 18.4 7.8Z M11.2 12.6H12.8V20H11.2Z</StreamGeometry>
+  <StreamGeometry x:Key="IcDisk">M12 2A10 10 0 1 0 12 22 10 10 0 1 0 12 2Z M12 4V12H20A8 8 0 0 0 12 4Z</StreamGeometry>
+  <StreamGeometry x:Key="IcArchive">M3 3H21V8H3Z M5 9H19V21H5Z M9 12H15V14H9Z</StreamGeometry>
+  <StreamGeometry x:Key="IcSettings">M3 5H14V7H3Z M16 4H21V8H16Z M3 11H7V15H3Z M9 12H21V14H9Z M3 17H12V19H3Z M14 16H21V20H14Z</StreamGeometry>
+  <StreamGeometry x:Key="IcInfo">M12 2A10 10 0 1 0 12 22 10 10 0 1 0 12 2Z M12 4A8 8 0 1 1 12 20 8 8 0 1 1 12 4Z M11 10H13V17H11Z M11 6H13V8H11Z</StreamGeometry>
+
+  <ResourceDictionary.ThemeDictionaries>
+    <!-- Thème clair : palette mesurée sur le site. -->
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="KcCanvas" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="KcSurface" Color="#F2F5F7" />
+      <SolidColorBrush x:Key="KcSurfaceRaised" Color="#EAEDEF" />
+      <SolidColorBrush x:Key="KcInk" Color="#1F2937" />
+      <SolidColorBrush x:Key="KcBody" Color="#586474" />
+      <SolidColorBrush x:Key="KcHairline" Color="#E0E5EB" />
+      <SolidColorBrush x:Key="KcPrimary" Color="#B7481F" />
+      <SolidColorBrush x:Key="KcOnPrimary" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="KcHero" Color="#1F2937" />
+      <SolidColorBrush x:Key="KcSidebar" Color="#F2F5F7" />
+      <SolidColorBrush x:Key="KcGhostBorder" Color="#261F2937" />
+      <SolidColorBrush x:Key="KcGlass" Color="#0A1F2937" />
+      <SolidColorBrush x:Key="KcPrimarySoft" Color="#1FB7481F" />
+      <ImageBrush x:Key="KcLogoBrush" Source="avares://Kayzen Kloud/Assets/Brand/kayzen-logo-light.png" Stretch="Uniform" />
+      <Color x:Key="SystemAccentColor">#B7481F</Color>
+      <Color x:Key="SystemAccentColorDark1">#B7481F</Color>
+      <Color x:Key="SystemAccentColorDark2">#B7481F</Color>
+      <Color x:Key="SystemAccentColorLight1">#B7481F</Color>
+      <Color x:Key="SystemAccentColorLight2">#B7481F</Color>
+    </ResourceDictionary>
+
+    <!-- Thème sombre premium (choix de l'utilisateur, refonte v2) : marine / anthracite, verre dépoli. -->
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="KcCanvas" Color="#0B1220" />
+      <SolidColorBrush x:Key="KcSurface" Color="#121B2D" />
+      <SolidColorBrush x:Key="KcSurfaceRaised" Color="#1A2540" />
+      <SolidColorBrush x:Key="KcSidebar" Color="#0E1626" />
+      <SolidColorBrush x:Key="KcGhostBorder" Color="#40FFFFFF" />
+      <SolidColorBrush x:Key="KcGlass" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="KcInk" Color="#F3F6FA" />
+      <SolidColorBrush x:Key="KcBody" Color="#9AA7BA" />
+      <SolidColorBrush x:Key="KcHairline" Color="#22304A" />
+      <SolidColorBrush x:Key="KcPrimary" Color="#E0612E" />
+      <SolidColorBrush x:Key="KcPrimarySoft" Color="#26E0612E" />
+      <SolidColorBrush x:Key="KcOnPrimary" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="KcHero" Color="#132744" />
+      <!-- Logo officiel avec le texte en clair pour le thème sombre -->
+      <ImageBrush x:Key="KcLogoBrush" Source="avares://Kayzen Kloud/Assets/Brand/kayzen-logo-dark.png" Stretch="Uniform" />
+      <Color x:Key="SystemAccentColor">#DA5625</Color>
+      <Color x:Key="SystemAccentColorDark1">#DA5625</Color>
+      <Color x:Key="SystemAccentColorDark2">#DA5625</Color>
+      <Color x:Key="SystemAccentColorLight1">#DA5625</Color>
+      <Color x:Key="SystemAccentColorLight2">#DA5625</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

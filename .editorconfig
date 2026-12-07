@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,props,csproj,slnx,xml}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+
+# Textes utilisateur en français directement dans le code en phase 1 (ressources en phase 2).
+dotnet_diagnostic.CA1303.severity = none
+# Noms de types métier finissant par Collection/Dictionary autorisés.
+dotnet_diagnostic.CA1711.severity = none
+# Bibliothèque applicative, pas de contexte de synchronisation à préserver.
+dotnet_diagnostic.CA2007.severity = none
+
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none

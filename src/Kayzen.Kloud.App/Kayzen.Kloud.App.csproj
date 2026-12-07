@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Interface graphique de Kayzen Kloud (Avalonia), charte du site kayzen-lyon.com (reprise de Kayzen Cleaner). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Kayzen Kloud</AssemblyName>
+    <RootNamespace>Kayzen.Kloud.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Brand\kayzen-kloud.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <SatelliteResourceLanguages>fr;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Identifiants Telegram de l'application (my.telegram.org), jamais versionnés : voir README. -->
+  <Import Project="..\..\telegram-api.local.props" Condition="Exists('..\..\telegram-api.local.props')" />
+  <ItemGroup>
+    <AssemblyMetadata Include="TelegramApiId" Value="$(KloudTelegramApiId)" />
+    <AssemblyMetadata Include="TelegramApiHash" Value="$(KloudTelegramApiHash)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="QRCoder" />
+    <!-- Zéro traçage, y compris pendant la compilation : on neutralise les statistiques de build d'Avalonia. -->
+    <PackageReference Include="Avalonia.BuildServices" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Garde-fou : la compilation échoue si un composant de télémétrie se retrouve dans l'application. -->
+  <Target Name="KayzenNoTelemetry" AfterTargets="Build">
+    <ItemGroup>
+      <KayzenForbidden Include="$(OutDir)*ApplicationInsights*.dll;$(OutDir)*Telemetry*.dll;$(OutDir)Sentry*.dll;$(OutDir)*AppCenter*.dll;$(OutDir)*Firebase*.dll" />
+    </ItemGroup>
+    <Error Condition="'@(KayzenForbidden)' != ''" Text="Composant de télémétrie interdit dans Kayzen Kloud : @(KayzenForbidden)" />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kayzen.Kloud.Core\Kayzen.Kloud.Core.csproj" />
+    <ProjectReference Include="..\Kayzen.Kloud.Telegram\Kayzen.Kloud.Telegram.csproj" />
+    <ProjectReference Include="..\Kayzen.Kloud.Drive\Kayzen.Kloud.Drive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <!-- Paquet du pilote Dokany (LGPL), téléchargé et vérifié par tools/get-dokan.ps1. -->
+    <None Include="..\..\vendor\Dokan_x64.msi" Link="Dokan_x64.msi" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\vendor\Dokan_x64.msi')" />
+    <None Include="..\..\vendor\DOKANY-LICENSE.txt" Link="licences\DOKANY-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\vendor\DOKANY-LICENSE.txt')" />
+  </ItemGroup>
+
+</Project>

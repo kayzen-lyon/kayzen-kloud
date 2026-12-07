@@ -1,0 +1,335 @@
+<!--
+  Styles de la charte KAYZEN : Outfit pour titres, boutons et libellés (interlettrage négatif exact),
+  Plus Jakarta Sans 400 pour le texte, boutons en pilule, cartes à 12/24 px.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Base -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource KcCanvas}" />
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+
+  <!-- Typographie -->
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="44" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="LetterSpacing" Value="-0.97" />
+    <Setter Property="LineHeight" Value="50" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="36" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="-0.9" />
+    <Setter Property="LineHeight" Value="40" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="-0.53" />
+    <Setter Property="LineHeight" Value="32" />
+  </Style>
+  <Style Selector="TextBlock.h3">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="-0.18" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.body">
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="LineHeight" Value="23" />
+    <Setter Property="Foreground" Value="{DynamicResource KcBody}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.lead">
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="LineHeight" Value="26" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="TextBlock.strong">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource KcBody}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.overline">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="1.2" />
+    <Setter Property="Foreground" Value="{DynamicResource KcBody}" />
+  </Style>
+  <Style Selector="TextBlock.metric">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="36" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="LetterSpacing" Value="-0.9" />
+  </Style>
+
+  <!-- Boutons : pilules, Outfit 600, légère mise à l'échelle au survol / à l'appui -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPill}" />
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.02)" />
+  </Style>
+  <Style Selector="Button:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.97)" />
+  </Style>
+  <Style Selector="Button:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcOnPrimary}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="LetterSpacing" Value="-0.34" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="32,0" />
+  </Style>
+  <Style Selector="Button.primary.small">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="24,0" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcOnPrimary}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcOnPrimary}" />
+  </Style>
+
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="{DynamicResource KcSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+    <Setter Property="BorderBrush" Value="{StaticResource KcSlate}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="Padding" Value="24,0" />
+  </Style>
+  <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcGhostBorder}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="28,0" />
+  </Style>
+  <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcInk}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+
+  <!-- Navigation de l'en-tête : texte, soulignement orange pour la page active -->
+  <Style Selector="Button.nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="Foreground" Value="{DynamicResource KcBody}" />
+    <Setter Property="Padding" Value="4,8" />
+    <Setter Property="Margin" Value="12,0" />
+  </Style>
+  <Style Selector="Button.nav:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1)" />
+  </Style>
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="Button.nav.active">
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+  </Style>
+
+  <!-- Barre latérale -->
+  <Style Selector="Button.side">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KcBody}" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusSm}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="14,11" />
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style Selector="Button.side:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1)" />
+  </Style>
+  <Style Selector="Button.side:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcGlass}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+  <Style Selector="Button.side.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KcPrimarySoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+  <Style Selector="Button.side.active PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="Button.side PathIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+  </Style>
+
+  <!-- Carte « verre dépoli » du tableau de bord -->
+  <Style Selector="Border.glass">
+    <Setter Property="Background" Value="{DynamicResource KcSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcHairline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusLg}" />
+    <Setter Property="Padding" Value="24" />
+    <Setter Property="BoxShadow" Value="{StaticResource KcShadowSmall}" />
+  </Style>
+
+  <!-- Cartes -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource KcSurface}" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusSm}" />
+    <Setter Property="Padding" Value="24" />
+  </Style>
+  <Style Selector="Border.elevated">
+    <Setter Property="Background" Value="{DynamicResource KcCanvas}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcHairline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusLg}" />
+    <Setter Property="Padding" Value="32" />
+    <Setter Property="BoxShadow" Value="{StaticResource KcShadowMedium}" />
+  </Style>
+  <Style Selector="Border.hero">
+    <Setter Property="Background" Value="{DynamicResource KcHero}" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusLg}" />
+    <Setter Property="Padding" Value="40" />
+  </Style>
+  <Style Selector="Border.hero TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource KcWhite}" />
+  </Style>
+  <Style Selector="Border.hero TextBlock.lead">
+    <Setter Property="Foreground" Value="{StaticResource KcWhiteSoft}" />
+  </Style>
+
+  <!-- Pastilles de risque : Sûr (marine), Prudence (doré), Risqué (orange de marque) -->
+  <Style Selector="Border.badge">
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPill}" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource KcOutfit}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.badge.safe">
+    <Setter Property="Background" Value="{DynamicResource KcSurfaceRaised}" />
+  </Style>
+  <Style Selector="Border.badge.safe TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource KcInk}" />
+  </Style>
+  <Style Selector="Border.badge.caution">
+    <Setter Property="Background" Value="{StaticResource KcGold}" />
+  </Style>
+  <Style Selector="Border.badge.caution TextBlock">
+    <Setter Property="Foreground" Value="#1F2937" />
+  </Style>
+  <Style Selector="Border.badge.risky">
+    <Setter Property="Background" Value="{StaticResource KcBrand}" />
+  </Style>
+  <Style Selector="Border.badge.risky TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource KcWhite}" />
+  </Style>
+
+  <!-- Champs -->
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusSm}" />
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="16,12" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusSm}" />
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+  <Style Selector="CheckBox">
+    <Setter Property="FontFamily" Value="{StaticResource KcJakarta}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+  <!-- Case cochée : orange de marque (et non la couleur d'accent de Windows) -->
+  <Style Selector="CheckBox:checked /template/ Border#NormalRectangle">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="CheckBox:checked:pointerover /template/ Border#NormalRectangle">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="CheckBox:checked:pressed /template/ Border#NormalRectangle">
+    <Setter Property="Background" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="CheckBox:checked /template/ Path#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource KcOnPrimary}" />
+  </Style>
+  <Style Selector="CheckBox:unchecked:pointerover /template/ Border#NormalRectangle">
+    <Setter Property="BorderBrush" Value="{DynamicResource KcPrimary}" />
+  </Style>
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource KcPrimary}" />
+    <Setter Property="Background" Value="{DynamicResource KcSurfaceRaised}" />
+    <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPill}" />
+    <Setter Property="MinHeight" Value="8" />
+  </Style>
+</Styles>

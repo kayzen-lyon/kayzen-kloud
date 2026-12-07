@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+             x:Class="Kayzen.Kloud.App.Views.SyncView"
+             x:DataType="vm:SyncViewModel">
+
+  <StackPanel Spacing="24">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="h1" Text="Synchronisation" />
+      <TextBlock Classes="lead" TextWrapping="Wrap"
+                 Text="Vos dossiers Kayzen Kloud sont relus régulièrement. Vous pouvez aussi copier les fichiers de vos discussions dans le dossier « Telegram » du lecteur, en lecture seule." />
+    </StackPanel>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="16">
+        <ToggleSwitch IsChecked="{Binding AutoSync}" OnContent="Synchronisation automatique activée" OffContent="Synchronisation automatique désactivée" />
+        <StackPanel Spacing="6" IsEnabled="{Binding AutoSync}">
+          <TextBlock Classes="label" Text="Fréquence" />
+          <ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding SelectedInterval}" MinWidth="260">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:IntervalChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Classes="secondary" Content="Synchroniser maintenant" Command="{Binding SyncNowCommand}" IsEnabled="{Binding !IsSyncing}" />
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Classes="body" Text="Dernière synchronisation :" />
+            <TextBlock Classes="body" Text="{Binding LastSyncText}" />
+          </StackPanel>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Classes="glass">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h3" Text="Discussions copiées dans le lecteur" />
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="Les documents et photos des discussions cochées apparaissent dans T:\Telegram. Rien n'est modifié dans Telegram." />
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoading}" />
+        <TextBlock Classes="caption" Text="Aucune discussion à afficher." IsVisible="{Binding HasNoChats}" />
+        <ItemsControl ItemsSource="{Binding Chats}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ChatChoice">
+              <CheckBox IsChecked="{Binding IsSelected}" Margin="0,2">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <TextBlock Classes="body" Text="{Binding Title}" Foreground="{DynamicResource KcInk}" />
+                  <TextBlock Classes="caption" Text="{Binding Kind}" VerticalAlignment="Center" />
+                </StackPanel>
+              </CheckBox>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+
+    <StackPanel Orientation="Horizontal" Spacing="16">
+      <Button Classes="primary" Content="Enregistrer" Command="{Binding SaveCommand}" />
+      <TextBlock Classes="body" Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+coverage/
+artifacts/
+*.key
+tools/Kayzen.Kloud.Setup/payload.zip
+# Identifiants de l'API Telegram (jamais dans Git) : voir README.
+telegram-api.local.props
+# Pilote Dokany téléchargé par tools/get-dokan.ps1 (vérifié par SHA-256).
+vendor/

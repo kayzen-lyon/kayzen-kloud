@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kayzen.Kloud.Core/Kayzen.Kloud.Core.csproj" />
+    <Project Path="src/Kayzen.Kloud.Telegram/Kayzen.Kloud.Telegram.csproj" />
+    <Project Path="src/Kayzen.Kloud.Drive/Kayzen.Kloud.Drive.csproj" />
+    <Project Path="src/Kayzen.Kloud.App/Kayzen.Kloud.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kayzen.Kloud.Core.Tests/Kayzen.Kloud.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Kayzen.Kloud.Setup/Kayzen.Kloud.Setup.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cœur de Kayzen Kloud : index local, découpage des gros fichiers, cache. Aucune dépendance à Telegram ni à Dokan. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kayzen.Kloud.Core.Tests" />
+  </ItemGroup>
+
+</Project>

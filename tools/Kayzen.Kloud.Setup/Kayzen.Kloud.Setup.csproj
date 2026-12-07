@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Installateur par utilisateur (sans droits administrateur). Le programme à installer est embarqué
+       sous forme d'archive (payload.zip), produite par tools/build-installer.ps1. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Kayzen Kloud Setup</AssemblyName>
+    <RootNamespace>Kayzen.Kloud.Setup</RootNamespace>
+    <ApplicationIcon>..\..\src\Kayzen.Kloud.App\Assets\Brand\kayzen-kloud.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('payload.zip')">
+    <EmbeddedResource Include="payload.zip" LogicalName="payload.zip" />
+  </ItemGroup>
+
+</Project>

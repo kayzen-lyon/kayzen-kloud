@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Lecteur virtuel Windows (pilote Dokany, bibliothèque LGPL, binding DokanNet MIT). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DokanNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kayzen.Kloud.Core\Kayzen.Kloud.Core.csproj" />
+  </ItemGroup>
+
+</Project>

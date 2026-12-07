@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Kayzen.Kloud.App.ViewModels"
+        xmlns:v="using:Kayzen.Kloud.App.Views"
+        x:Class="Kayzen.Kloud.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Kayzen Kloud"
+        Icon="avares://Kayzen Kloud/Assets/Brand/kayzen-kloud.ico"
+        Width="1180" Height="800" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:HomeViewModel"><v:HomeView /></DataTemplate>
+    <DataTemplate DataType="vm:SyncViewModel"><v:SyncView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView /></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><v:AboutView /></DataTemplate>
+  </Window.DataTemplates>
+
+  <Panel>
+    <!-- Reprise de la session au lancement -->
+    <StackPanel IsVisible="{Binding IsStarting}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+      <Image Source="avares://Kayzen Kloud/Assets/Brand/kayzen-kloud-logo.png" Width="200" AutomationProperties.Name="Kloud, Cloud Storage by KAYZEN" />
+      <TextBlock Classes="lead" Text="Connexion à Telegram…" HorizontalAlignment="Center" />
+      <ProgressBar IsIndeterminate="True" Width="220" />
+    </StackPanel>
+
+    <!-- Première connexion ou session expirée -->
+    <Panel IsVisible="{Binding ShowLogin}">
+      <v:LoginView DataContext="{Binding Login}" />
+    </Panel>
+
+    <Grid ColumnDefinitions="240,*" IsVisible="{Binding IsLoggedIn}">
+      <!-- Barre latérale : logo + navigation -->
+      <Border Background="{DynamicResource KcSidebar}" BorderBrush="{DynamicResource KcHairline}" BorderThickness="0,0,1,0">
+        <DockPanel Margin="16,24">
+          <Image DockPanel.Dock="Top" Source="avares://Kayzen Kloud/Assets/Brand/kayzen-kloud-logo.png" Width="150"
+                 Margin="0,0,0,28" HorizontalAlignment="Center" AutomationProperties.Name="Kloud, Cloud Storage by KAYZEN" />
+
+          <StackPanel DockPanel.Dock="Bottom" Spacing="4">
+            <Button Classes="side" Classes.active="{Binding IsSettingsActive}" Command="{Binding ShowSettingsCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12"><PathIcon Data="{StaticResource IcSettings}" /><TextBlock Text="Réglages" /></StackPanel>
+            </Button>
+            <Button Classes="side" Classes.active="{Binding IsAboutActive}" Command="{Binding ShowAboutCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12"><PathIcon Data="{StaticResource IcInfo}" /><TextBlock Text="À propos" /></StackPanel>
+            </Button>
+            <TextBlock Classes="caption" Text="Vos fichiers restent dans votre Telegram" Margin="14,12,0,0" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <StackPanel Spacing="4">
+            <Button Classes="side" Classes.active="{Binding IsHomeActive}" Command="{Binding ShowHomeCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12"><PathIcon Data="{StaticResource IcDrive}" /><TextBlock Text="Lecteur" /></StackPanel>
+            </Button>
+            <Button Classes="side" Classes.active="{Binding IsSyncActive}" Command="{Binding ShowSyncCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12"><PathIcon Data="{StaticResource IcSync}" /><TextBlock Text="Synchronisation" /></StackPanel>
+            </Button>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <DockPanel Grid.Column="1">
+        <!-- Message du moteur (erreur réseau, montage impossible…) -->
+        <Border DockPanel.Dock="Top" IsVisible="{Binding HasNotice}" Background="{DynamicResource KcPrimarySoft}"
+                Padding="20,12" Margin="24,20,24,0" CornerRadius="{StaticResource KcRadiusSm}">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Classes="ghost" Content="Fermer" Command="{Binding DismissNoticeCommand}" />
+            <TextBlock Classes="body" Text="{Binding Notice}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </DockPanel>
+        </Border>
+        <ScrollViewer>
+          <ContentControl Content="{Binding Current}" Margin="40,32" MaxWidth="900" HorizontalAlignment="Stretch" />
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+  </Panel>
+</Window>
