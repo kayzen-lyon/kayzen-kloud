@@ -1,3 +1,5 @@
+# A remettre a la racine du depot (sous le nom wrangler.toml) quand le Worker kloud-contact existera,
+# et publier alors depuis la racine : npx wrangler pages deploy site --project-name kloud
 # Configuration du projet Cloudflare Pages « kloud » (site vitrine).
 # Le dossier publié est site/ ; les fonctions serveur sont dans functions/.
 name = "kloud"
