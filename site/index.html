@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kayzen Kloud : votre stockage Telegram en lecteur Windows, gratuit</title>
+  <meta name="description" content="Kayzen Kloud ajoute un lecteur à l'Explorateur Windows et range vos fichiers dans des canaux privés de votre compte Telegram. Gratuit, sans serveur KAYZEN, code source public." />
+  <link rel="canonical" href="https://kloud.kayzen-lyon.com/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#132944" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kayzen Kloud" />
+  <meta property="og:url" content="https://kloud.kayzen-lyon.com/" />
+  <meta property="og:title" content="Kayzen Kloud : votre stockage Telegram en lecteur Windows" />
+  <meta property="og:description" content="Un lecteur dans l'Explorateur, vos fichiers dans des canaux privés de votre compte Telegram. Gratuit, sans serveur KAYZEN." />
+  <meta property="og:image" content="https://kloud.kayzen-lyon.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/config.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Kayzen Kloud", "alternateName": "Kloud", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Stockage en ligne", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.1.0", "fileSize": "93MB", "isAccessibleForFree": true, "inLanguage": "fr-FR", "url": "https://kloud.kayzen-lyon.com/", "downloadUrl": "https://github.com/kayzen-lyon/kayzen-kloud/releases", "image": "https://kloud.kayzen-lyon.com/assets/og.png", "featureList": ["Lecteur virtuel dans l'Explorateur Windows", "Fichiers rangés dans des canaux privés Telegram", "Un dossier par canal", "Gros fichiers découpés en morceaux de 1 Gio", "Cache local réglable", "Synchronisation entre plusieurs PC", "Copie en lecture seule des fichiers de discussions choisies", "Connexion par QR code", "Aucune télémétrie"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://kayzen-lyon.com/#org"}}, {"@type": "Organization", "@id": "https://kayzen-lyon.com/#org", "name": "KAYZEN", "url": "https://kayzen-lyon.com", "email": "contact@kayzen-lyon.fr", "address": {"@type": "PostalAddress", "streetAddress": "6 rue Pierre Termier", "postalCode": "69009", "addressLocality": "Lyon", "addressCountry": "FR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "KAYZEN voit-il mes fichiers ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Kayzen Kloud n'a aucun serveur : votre PC parle directement à Telegram. KAYZEN ne reçoit ni vos fichiers, ni vos identifiants, ni statistiques d'utilisation."}}, {"@type": "Question", "name": "Mes fichiers sont-ils chiffrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils sont chiffrés pendant le transfert entre votre PC et Telegram, comme vos autres messages. Ils ne sont pas chiffrés de bout en bout : Telegram peut techniquement y accéder. Ne stockez pas de documents très sensibles sans les chiffrer vous-même."}}, {"@type": "Question", "name": "Combien d'espace ai-je ?", "acceptedAnswer": {"@type": "Answer", "text": "Windows affiche 1 Pio : c'est une valeur symbolique, nécessaire pour que l'Explorateur accepte les copies. L'espace réel dépend de Telegram et de ses conditions d'utilisation."}}, {"@type": "Question", "name": "Est-ce vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour les particuliers comme pour les entreprises, sans publicité ni offre payante. Kayzen Kloud est édité par KAYZEN, agence web lyonnaise."}}, {"@type": "Question", "name": "Pourquoi Windows affiche-t-il un avertissement à l'installation ?", "acceptedAnswer": {"@type": "Answer", "text": "L'installateur n'est pas encore signé par un certificat reconnu. Si vous l'avez téléchargé depuis ce site, cliquez sur « Informations complémentaires » puis « Exécuter quand même »."}}]}]}</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5.5 13 8 5h8l2.5 8M7 16.5h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24"><path d="M4 14h4l1.5 2.5h5L16 14h4"/><path d="M4 14V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.5 10.5 4.6v6.9H4zM12.5 4.3 20 3.2v8.3h-7.5zM4 12.5h6.5v6.9L4 18.5zM12.5 12.5H20v8.3l-7.5-1.1z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+</svg>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top on-navy">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kayzen Kloud, accueil"><img src="assets/icon.png" alt="" width="36" height="36" />Kayzen <span>Kloud</span></a>
+    <nav class="main" id="nav" aria-label="Navigation principale">
+      <a href="#principe">Principe</a>
+      <a href="#fichiers">Vos fichiers</a>
+      <a href="#confidentialite">Qui voit quoi</a>
+      <a href="#limites">Limites</a>
+      <a href="#faq">FAQ</a>
+      <a href="documentation.html">Documentation</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="btn btn-primary" href="#telecharger"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="hero on-navy">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Votre compte Telegram, <em>en lecteur Windows</em>.</h1>
+        <p class="lead">Kayzen Kloud ajoute un lecteur à l'Explorateur. Ce que vous y déposez est rangé dans des canaux privés de votre compte Telegram, et se retrouve sur vos autres PC. Gratuit, sans abonnement, sans serveur KAYZEN entre vous et Telegram.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" data-link="downloads.windows" href="https://github.com/kayzen-lyon/kayzen-kloud/releases/download/v0.1.0/KayzenKloud-Setup-0.1.0-win-x64.exe"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Windows</a>
+          <a class="btn btn-light" href="#principe">Voir le principe</a>
+        </div>
+        <ul class="meta">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Windows 10 et 11, 64 bits</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratuit pour tous</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Code source public</li>
+        </ul>
+      </div>
+
+      <figure class="scene" aria-labelledby="scene-cap">
+        <div class="scene-grid">
+          <div class="pane">
+            <div class="pane-bar" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-pc"/></svg>Ce PC</div>
+            <div class="pane-body">
+              <p class="pane-label">Périphériques et lecteurs</p>
+              <div class="drive">
+                <span class="dico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-drive"/></svg></span>
+                <div><b>Disque local (C:)</b><div class="bar c" aria-hidden="true"><i></i></div><small>112 Go libres sur 476 Go</small></div>
+              </div>
+              <div class="drive kloud">
+                <span class="dico" aria-hidden="true"><img src="assets/icon.png" alt="" width="34" height="34" /></span>
+                <div><b>Kayzen Kloud (T:)</b><div class="bar" aria-hidden="true"><i></i></div><small>1,00 Pio libres sur 1,00 Pio</small></div>
+              </div>
+              <div class="files">
+                <div class="file"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Factures\devis-2026.pdf<em>envoyé</em></div>
+                <div class="file"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>vacances-2026.mp4 · 4 morceaux<span class="up" aria-hidden="true"><i></i></span></div>
+              </div>
+            </div>
+          </div>
+          <svg class="wires" viewBox="0 0 52 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 150 C 26 150, 26 50, 52 50" /><path d="M0 172 C 26 172, 26 110, 52 110" /><path d="M0 192 C 26 192, 26 170, 52 170" />
+          </svg>
+          <div class="pane">
+            <div class="pane-bar" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Canaux privés de votre compte</div>
+            <div class="pane-body chans">
+              <div class="chan"><span class="av o" aria-hidden="true">K</span><div><b>Kayzen Kloud</b><small>Fichiers de la racine</small></div><span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+              <div class="chan"><span class="av" aria-hidden="true">F</span><div><b>Kloud · Factures</b><small>1 fichier</small></div><span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+              <div class="chan"><span class="av" aria-hidden="true">P</span><div><b>Kloud · Photos</b><small>Envoi en cours</small></div><span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="scene-cap">Illustration : le lecteur T: dans l'Explorateur, et les canaux privés Telegram où sont rangés les fichiers.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="principe">
+    <div class="wrap">
+      <h2>Trois gestes, puis vous l'oubliez.</h2>
+      <p class="intro">Une fois connecté, Kayzen Kloud vit dans la zone de notification. Vous travaillez dans l'Explorateur comme sur n'importe quel disque.</p>
+      <ol class="steps">
+        <li><h3>Connectez Telegram</h3><p>Scannez un QR code avec l'application Telegram de votre téléphone, ou saisissez votre numéro. Le mot de passe de validation en deux étapes est pris en charge.</p></li>
+        <li><h3>Choisissez une lettre</h3><p>Le lecteur apparaît en <strong>T:</strong>, ou sur la lettre libre de votre choix. Le pilote Dokany, gratuit, est proposé au premier lancement.</p></li>
+        <li><h3>Déposez vos fichiers</h3><p>Copiez, glissez, enregistrez depuis vos logiciels. Les envois partent en arrière-plan, même si vous fermez la fenêtre.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="fichiers" class="alt">
+    <div class="wrap">
+      <h2>Chaque dossier devient un canal privé.</h2>
+      <p class="intro">Rien n'est caché : vous retrouvez vos fichiers dans Telegram, rangés comme sur le lecteur. Les canaux sont créés sur votre compte, visibles de vous seul.</p>
+      <div class="route" role="table" aria-label="Correspondance entre le lecteur et les canaux Telegram">
+        <div class="route-head" role="row"><span role="columnheader">Sur le lecteur</span><span role="columnheader"><span class="sr">Vers</span></span><span role="columnheader">Dans Telegram</span></div>
+        <div class="route-row" role="row"><code role="cell">T:\liste-courses.txt</code><span class="arrow" role="cell"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr">va dans</span></span><span class="to" role="cell">Canal « Kayzen Kloud »<small>Fichiers posés à la racine</small></span></div>
+        <div class="route-row" role="row"><code role="cell">T:\Factures\devis-2026.pdf</code><span class="arrow" role="cell"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr">va dans</span></span><span class="to" role="cell">Canal « Kloud · Factures »<small>Un canal par dossier de premier niveau</small></span></div>
+        <div class="route-row" role="row"><code role="cell">T:\Photos\vacances-2026.mp4</code><span class="arrow" role="cell"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr">va dans</span></span><span class="to" role="cell">Canal « Kloud · Photos », en 4 morceaux<small>Découpé en parties de 1 Gio, reconstitué à la lecture</small></span></div>
+        <div class="route-row" role="row"><code role="cell">T:\Telegram\</code><span class="arrow" role="cell"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr">reprend</span></span><span class="to" role="cell">Documents et photos des discussions choisies<small>Copie en lecture seule, mise à jour automatiquement</small></span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Écriture locale d'abord</dt><dd>Un fichier enregistré est d'abord écrit sur votre disque, puis envoyé. Coupure de réseau ? L'envoi reprend tout seul.</dd></div>
+        <div><dt>Lecture à la demande</dt><dd>Seules les parties ouvertes sont téléchargées. Un cache local, 10 Go par défaut et réglable, évite de les retélécharger.</dd></div>
+        <div><dt>Plusieurs PC</dt><dd>Connectez le même compte sur un autre PC : le lecteur se met à jour toutes les 15 minutes, ou à la fréquence choisie.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feat">
+      <div class="sticky">
+        <h2>Discret au quotidien.</h2>
+        <p class="intro">Les réglages tiennent sur un écran. Tout le reste se passe dans l'Explorateur.</p>
+      </div>
+      <ul class="feat-list">
+        <li><span class="ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-qr"/></svg></span><div><h3>Connexion sans mot de passe à recopier</h3><p>Le QR code évite de saisir votre numéro. La session est chiffrée avec votre compte Windows et ne quitte pas le PC.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-tray"/></svg></span><div><h3>Zone de notification et démarrage avec Windows</h3><p>Fermer la fenêtre ne démonte pas le lecteur. Cochez une case pour qu'il soit là dès l'ouverture de session.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span><div><h3>Les fichiers de vos discussions, à portée de main</h3><p>Choisissez des discussions : leurs documents et photos apparaissent dans <code>T:\Telegram</code>, sans risque de les modifier par erreur.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><div><h3>Cache à votre mesure</h3><p>De 2 à 100 Go selon la place disponible, vidable en un clic depuis les réglages.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg></span><div><h3>Synchronisation quand vous voulez</h3><p>Toutes les 5, 15, 30 ou 60 minutes, ou tout de suite avec « Synchroniser maintenant ».</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="confidentialite" class="navy on-navy">
+    <div class="wrap">
+      <h2>Qui voit quoi.</h2>
+      <p class="intro">Kayzen Kloud n'a pas de serveur. Votre PC parle directement à Telegram, et à personne d'autre.</p>
+      <div class="who">
+        <div>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-pc"/></svg>Votre PC</h3>
+          <ul>
+            <li>La session Telegram, chiffrée avec votre compte Windows</li>
+            <li>Le cache des fichiers déjà lus</li>
+            <li>Les fichiers en attente d'envoi</li>
+          </ul>
+        </div>
+        <div>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg>Telegram</h3>
+          <ul>
+            <li>Vos fichiers, dans des canaux privés de votre compte</li>
+            <li>Chiffrés pendant le transfert, <strong>pas de bout en bout</strong> : Telegram peut techniquement y accéder</li>
+            <li>Conservés selon les <a href="https://telegram.org/privacy">règles de confidentialité de Telegram</a></li>
+          </ul>
+        </div>
+        <div class="kz">
+          <h3><svg class="i" aria-hidden="true"><use href="#i-building"/></svg>KAYZEN</h3>
+          <p class="zero">Rien.</p>
+          <ul>
+            <li>Ni fichier, ni identifiant, ni statistique d'utilisation</li>
+            <li>Aucune publicité, aucun compte à créer</li>
+            <li>Code source public : chacun peut le vérifier</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <div class="wrap">
+      <h2>À lire avant d'installer.</h2>
+      <p class="intro">Kayzen Kloud est utile, pas magique. Voici ce qu'il faut savoir pour l'utiliser sans mauvaise surprise.</p>
+      <ul class="limits">
+        <li><h3><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Ce n'est pas une sauvegarde garantie</h3><p>Telegram ne s'engage pas à conserver vos fichiers, et un usage massif comme stockage peut être limité par ses conditions d'utilisation. Gardez une autre copie de ce qui compte.</p></li>
+        <li><h3><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Pas de chiffrement de bout en bout</h3><p>Pour des documents sensibles (pièces d'identité, santé, mots de passe), chiffrez-les vous-même avant de les déposer, par exemple dans une archive 7-Zip protégée.</p></li>
+        <li><h3><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Il faut de la place sur votre disque</h3><p>Les fichiers sont écrits localement avant l'envoi. Prévoyez la taille du fichier, plus 2 Go de marge.</p></li>
+        <li><h3><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Version 0.1, encore jeune</h3><p>Le pilote Dokany demande une fois l'autorisation administrateur. La vitesse dépend de votre connexion et de Telegram. Kayzen Kloud n'est pas affilié à Telegram.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="telecharger" class="alt">
+    <div class="wrap">
+      <h2>Installer Kayzen Kloud</h2>
+      <div class="dl">
+        <div>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg>Windows : installateur</h3>
+          <dl>
+            <dt>Version</dt><dd>0.1.0 (bêta), décembre 2026</dd>
+            <dt>Taille</dt><dd>93 Mo, pilote Dokany inclus</dd>
+            <dt>Système</dt><dd>Windows 10 et Windows 11, 64 bits</dd>
+            <dt>Il vous faut</dt><dd>un compte Telegram et l'application sur votre téléphone</dd>
+            <dt>Installation</dt><dd>pour votre compte ; l'autorisation administrateur n'est demandée qu'une fois, pour le pilote</dd>
+          </dl>
+        </div>
+        <div class="dl-cta">
+          <a class="btn btn-primary" data-link="downloads.windows" href="https://github.com/kayzen-lyon/kayzen-kloud/releases/download/v0.1.0/KayzenKloud-Setup-0.1.0-win-x64.exe"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger l'installateur (.exe)</a>
+          <a class="btn btn-ghost" data-link="downloads.source" href="https://github.com/kayzen-lyon/kayzen-kloud"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Voir le code source</a>
+          <p>Windows peut afficher un avertissement SmartScreen : voir la <a href="#faq">FAQ</a>.</p>
+        </div>
+      </div>
+      <p class="free">Gratuit pour les particuliers comme pour les entreprises : pas de version d'essai, pas de publicité, pas d'abonnement. Le code est publié sous licence FSL-1.1-ALv2, qui interdit seulement d'en faire un produit concurrent payant ; le nom et le logo Kayzen Kloud restent réservés.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details><summary>KAYZEN voit-il mes fichiers ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. Kayzen Kloud n'a aucun serveur : votre PC parle directement à Telegram. KAYZEN ne reçoit ni vos fichiers, ni vos identifiants, ni statistiques d'utilisation.</p></details>
+        <details><summary>Mes fichiers sont-ils chiffrés ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ils sont chiffrés pendant le transfert entre votre PC et Telegram, comme vos autres messages. Ils ne sont pas chiffrés de bout en bout : Telegram peut techniquement y accéder. Ne stockez pas de documents très sensibles sans les chiffrer vous-même.</p></details>
+        <details><summary>Combien d'espace ai-je ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Windows affiche 1 Pio : c'est une valeur symbolique, nécessaire pour que l'Explorateur accepte les copies. L'espace réel dépend de Telegram et de ses conditions d'utilisation.</p></details>
+        <details><summary>Que se passe-t-il si je supprime un fichier sur le lecteur ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Il est supprimé du canal Telegram correspondant, et donc de vos autres PC à la synchronisation suivante. Gardez une autre copie de ce qui compte.</p></details>
+        <details><summary>Est-ce vraiment gratuit ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, pour les particuliers comme pour les entreprises, sans publicité ni offre payante. Kayzen Kloud est édité par KAYZEN, agence web lyonnaise.</p></details>
+        <details><summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>L'installateur n'est pas encore signé par un certificat reconnu. Si vous l'avez téléchargé depuis ce site, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
+        <details><summary>Comment désinstaller ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Quittez Kayzen Kloud (icône près de l'horloge, puis « Quitter »), puis passez par Paramètres, Applications. La désinstallation propose d'effacer aussi le cache et la session. Vos fichiers restent dans vos canaux Telegram.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/icon.png" alt="" width="28" height="28" />Kayzen <span>Kloud</span></a>
+    <span>© <span id="year">2026</span> KAYZEN, Lyon</span>
+    <nav aria-label="Informations légales">
+      <a href="documentation.html">Documentation</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgu.html">CGU</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a>
+    </nav>
+    <p class="note">Kayzen Kloud n'est ni affilié à Telegram, ni approuvé par Telegram. Telegram est une marque de son propriétaire.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-primary" href="#telecharger"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger gratuitement</a></div>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

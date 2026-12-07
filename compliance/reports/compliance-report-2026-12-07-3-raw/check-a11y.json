@@ -1,0 +1,668 @@
+{
+  "tool": "eu-web-compliance check-a11y",
+  "disclaimer": "Automated check. Not an accessibility audit, not legal advice. Absence of findings does not establish conformity.",
+  "target": "site",
+  "date": "2026-12-07T12:34:22.706Z",
+  "browser": "msedge",
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "network": "third-party requests aborted",
+  "summary": {
+    "non_conformities": 0,
+    "to_review": 39
+  },
+  "pages": [
+    {
+      "page": "cgu.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 97,
+          "snippet": "{ height: 6px; border-radius: 99px; background: #23395c; margin: 6px 0 4px; overflow: hidden"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 106,
+          "snippet": "{ width: 46px; height: 4px; border-radius: 99px; background: #23395c; overflow: hidden"
+        }
+      ],
+      "tab_stops": 7,
+      "tabbable": 8,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "confidentialite.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 97,
+          "snippet": "{ height: 6px; border-radius: 99px; background: #23395c; margin: 6px 0 4px; overflow: hidden"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 106,
+          "snippet": "{ width: 46px; height: 4px; border-radius: 99px; background: #23395c; overflow: hidden"
+        }
+      ],
+      "tab_stops": 11,
+      "tabbable": 12,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "documentation.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-08",
+          "verdict": "NT",
+          "wcag": [
+            "2.4.11"
+          ],
+          "rgaa": [],
+          "severity": "major",
+          "message": "Sticky bar that covers the focused element",
+          "selector": null,
+          "file": "assets/docs.css",
+          "line": 3,
+          "snippet": "position: sticky"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 97,
+          "snippet": "{ height: 6px; border-radius: 99px; background: #23395c; margin: 6px 0 4px; overflow: hidden"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 106,
+          "snippet": "{ width: 46px; height: 4px; border-radius: 99px; background: #23395c; overflow: hidden"
+        }
+      ],
+      "tab_stops": 18,
+      "tabbable": 19,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "index.html",
+      "findings": [
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": "h1",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": "h1 > em",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".lead",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".ctas > .btn-primary.btn[data-link=\"downloads.windows\"]",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".btn-light",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".meta > li:nth-child(1)",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".meta > li:nth-child(2)",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".meta > li:nth-child(3)",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".pane:nth-child(1) > .pane-bar",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".pane-label",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".drive:nth-child(2) > div > b",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".drive:nth-child(2) > div > small",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".kloud > div > b",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".kloud > div > small",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".file:nth-child(1)",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".file:nth-child(1) > em",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".file:nth-child(2)",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".pane:nth-child(3) > .pane-bar",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".o",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(1) > div > b",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(1) > div > small",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(2) > .av",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(2) > div > b",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(2) > div > small",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(3) > .av",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(3) > div > b",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": ".chan:nth-child(3) > div > small",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "axe",
+          "rule": "color-contrast",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.3"
+          ],
+          "severity": "major",
+          "selector": "#scene-cap",
+          "message": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 97,
+          "snippet": "{ height: 6px; border-radius: 99px; background: #23395c; margin: 6px 0 4px; overflow: hidden"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 106,
+          "snippet": "{ width: 46px; height: 4px; border-radius: 99px; background: #23395c; overflow: hidden"
+        }
+      ],
+      "tab_stops": 27,
+      "tabbable": 28,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "mentions-legales.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 97,
+          "snippet": "{ height: 6px; border-radius: 99px; background: #23395c; margin: 6px 0 4px; overflow: hidden"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/style.css",
+          "line": 106,
+          "snippet": "{ width: 46px; height: 4px; border-radius: 99px; background: #23395c; overflow: hidden"
+        }
+      ],
+      "tab_stops": 11,
+      "tabbable": 12,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    }
+  ],
+  "not_tested": [
+    {
+      "wcag": "1.1.1",
+      "label": "Relevance of text alternatives (human judgement)"
+    },
+    {
+      "wcag": "1.2.2",
+      "label": "Accuracy and synchronisation of captions"
+    },
+    {
+      "wcag": "1.3.2",
+      "label": "Meaningful reading order"
+    },
+    {
+      "wcag": "1.4.12",
+      "label": "Text spacing override"
+    },
+    {
+      "wcag": "1.4.13",
+      "label": "Content on hover or focus"
+    },
+    {
+      "wcag": "2.4.3",
+      "label": "Logical focus order"
+    },
+    {
+      "wcag": "2.4.6",
+      "label": "Descriptive headings and labels"
+    },
+    {
+      "wcag": "2.5.7",
+      "label": "Single-pointer alternative to dragging"
+    },
+    {
+      "wcag": "3.2.6",
+      "label": "Consistent help across pages"
+    },
+    {
+      "wcag": "3.3.7",
+      "label": "Redundant entry"
+    },
+    {
+      "wcag": "3.3.8",
+      "label": "Accessible authentication"
+    },
+    {
+      "wcag": "4.1.2",
+      "label": "Behaviour of custom widgets with a screen reader"
+    }
+  ]
+}

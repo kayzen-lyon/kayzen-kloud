@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "project_name": "Site vitrine de Kayzen Kloud (kloud.kayzen-lyon.com)",
+  "updated": "2026-12-07",
+  "operator": {
+    "type": {
+      "value": "individual",
+      "basis": "inferred",
+      "note": "Mentions légales du site Kleaner, même éditeur : entrepreneur individuel (micro-entreprise), nom commercial KAYZEN"
+    },
+    "activity_kind": {
+      "value": "commercial",
+      "basis": "inferred",
+      "note": "Agence web qui publie le logiciel sous sa marque"
+    },
+    "country_of_establishment": {
+      "value": "FR",
+      "basis": "inferred",
+      "note": "Siège à Lyon (mentions légales Kleaner)"
+    },
+    "regulated_sector": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Logiciel gratuit de stockage, aucun secteur réglementé"
+    }
+  },
+  "market": {
+    "target_countries": {
+      "value": ["FR"],
+      "basis": "inferred",
+      "note": "Site uniquement en français"
+    },
+    "sells_online": {
+      "value": false,
+      "basis": "stated",
+      "note": "Utilisateur : « Gratuit pour tous » ; téléchargement libre, aucun paiement"
+    },
+    "sells_to_consumers": {
+      "value": false,
+      "basis": "stated",
+      "note": "Rien n'est vendu"
+    }
+  },
+  "eaa": {
+    "sectors": {
+      "value": [],
+      "basis": "inferred",
+      "note": "Logiciel gratuit téléchargeable : ni commerce en ligne, ni banque, transport, livre numérique, communications électroniques ou médias audiovisuels"
+    }
+  },
+  "data": {
+    "collects_personal_data": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Site statique sans formulaire ni compte ; contact par lien mailto ; seuls les journaux techniques de l'hébergeur"
+    },
+    "special_categories": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "health_data": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "non_essential_trackers": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucun outil de mesure, polices hébergées sur le site, aucun script tiers"
+    },
+    "third_party_tool_kinds": {
+      "value": [],
+      "basis": "inferred"
+    },
+    "transfers_outside_eu": {
+      "value": true,
+      "basis": "inferred",
+      "note": "Hébergement Cloudflare, Inc. (États-Unis) : journaux techniques"
+    },
+    "processes_on_behalf_of_clients": {
+      "value": false,
+      "basis": "inferred"
+    }
+  },
+  "audience": {
+    "includes_minors": {
+      "value": false,
+      "basis": "assumed",
+      "note": "Logiciel destiné aux utilisateurs de Telegram et de Windows, non ciblé sur les mineurs"
+    }
+  },
+  "ai": {
+    "conversational_assistant": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "content_generation_feature": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "generated_content_published": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Textes rédigés avec l'aide d'une IA puis relus par l'éditeur ; aucune image générée"
+    },
+    "emotion_or_biometric": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "decisions_about_people": {
+      "value": false,
+      "basis": "inferred"
+    }
+  },
+  "content": {
+    "hosts_user_content": {
+      "value": false,
+      "basis": "inferred"
+    }
+  },
+  "site": {
+    "user_accounts": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "languages": {
+      "value": ["fr"],
+      "basis": "inferred"
+    },
+    "stack": {
+      "value": ["HTML statique", "CSS", "JavaScript sans dépendance", "Cloudflare Pages"],
+      "basis": "inferred"
+    }
+  }
+}

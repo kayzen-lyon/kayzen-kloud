@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation · Kayzen Kloud</title>
+  <meta name="description" content="Installer Kayzen Kloud, connecter Telegram, utiliser le lecteur, synchroniser plusieurs PC, régler le cache et résoudre les problèmes courants." />
+  <link rel="canonical" href="https://kloud.kayzen-lyon.com/documentation.html" />
+  <meta name="theme-color" content="#132944" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top on-navy"><div class="wrap"><a class="logo" href="./"><img src="assets/icon.png" alt="" width="36" height="36" />Kayzen <span>Kloud</span></a><a class="btn btn-light push" href="./#telecharger">Télécharger</a></div></header>
+
+<div class="wrap docs">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la documentation">
+      <p>Démarrer</p>
+      <a href="#installer">Installer</a>
+      <a href="#connexion">Se connecter à Telegram</a>
+      <a href="#lecteur">Utiliser le lecteur</a>
+      <p>Au quotidien</p>
+      <a href="#canaux">Dossiers et canaux</a>
+      <a href="#synchro">Plusieurs PC et discussions</a>
+      <a href="#reglages">Réglages</a>
+      <p>Aide</p>
+      <a href="#depannage">Dépannage</a>
+      <a href="#desinstaller">Désinstaller</a>
+    </nav>
+  </aside>
+
+  <main class="doc" id="contenu">
+    <p class="crumb"><a href="./">Accueil</a> / Documentation</p>
+    <h1>Documentation</h1>
+    <p class="lead">Tout ce qu'il faut pour installer Kayzen Kloud et s'en servir au quotidien. Version 0.1.0.</p>
+
+    <section id="installer">
+      <h2>Installer</h2>
+      <ol class="steps-list">
+        <li>Téléchargez l'installateur depuis la <a href="./#telecharger">page d'accueil</a> et lancez-le.</li>
+        <li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». L'installateur n'est pas encore signé par un certificat reconnu.</li>
+        <li>Confirmez l'installation. Kayzen Kloud s'installe pour votre compte, dans <code>%LocalAppData%\Programs\Kayzen Kloud</code>, sans droits administrateur.</li>
+        <li>Au premier lancement, l'application propose d'installer le pilote Dokany (gratuit, licence LGPL), nécessaire au lecteur. Windows demande alors une fois l'autorisation administrateur. Le paquet du pilote est vérifié par son empreinte avant d'être lancé.</li>
+      </ol>
+      <p>Il vous faut Windows 10 ou 11 en 64 bits, un compte Telegram et l'application Telegram sur votre téléphone.</p>
+    </section>
+
+    <section id="connexion">
+      <h2>Se connecter à Telegram</h2>
+      <h3>Par QR code (conseillé)</h3>
+      <ol class="steps-list">
+        <li>Sur votre téléphone, ouvrez Telegram, puis Réglages, Appareils, « Connecter un appareil ».</li>
+        <li>Scannez le QR code affiché par Kayzen Kloud. Il est renouvelé régulièrement ; « Nouveau QR code » en affiche un autre si besoin.</li>
+        <li>Si votre compte est protégé par une validation en deux étapes, saisissez votre mot de passe Telegram dans Kayzen Kloud.</li>
+      </ol>
+      <h3>Par numéro de téléphone</h3>
+      <p>Choisissez « Se connecter avec un numéro de téléphone », saisissez votre numéro au format international (par exemple +33…), puis le code envoyé par Telegram.</p>
+      <p>Le code et le mot de passe ne sont jamais enregistrés. Seule la session est conservée, chiffrée avec votre compte Windows : au prochain démarrage, vous n'avez rien à ressaisir. Ce PC apparaît dans Telegram sous le nom « PC Windows (Kayzen Kloud) », dans Réglages, Appareils.</p>
+    </section>
+
+    <section id="lecteur">
+      <h2>Utiliser le lecteur</h2>
+      <p>Une fois connecté, le lecteur apparaît dans l'Explorateur, par défaut en <strong>T:</strong>, sous le nom « Kayzen Kloud ». Utilisez-le comme un disque : copier, glisser, renommer, créer des dossiers, ouvrir un fichier directement depuis vos logiciels.</p>
+      <ul class="checklist">
+        <li>Un fichier enregistré est d'abord écrit sur votre disque, puis envoyé quelques secondes plus tard. L'écran « Lecteur » de l'application montre les envois en attente.</li>
+        <li>Sans connexion, les envois attendent et reprennent seuls au retour du réseau.</li>
+        <li>À l'ouverture, seules les parties lues du fichier sont téléchargées, puis gardées dans le cache.</li>
+        <li>Fermer la fenêtre laisse le lecteur actif : Kayzen Kloud reste dans la zone de notification, près de l'horloge.</li>
+      </ul>
+      <p>La capacité affichée (1 Pio) est symbolique. Prévoyez sur votre disque local la taille des fichiers à envoyer, plus 2 Go de marge.</p>
+    </section>
+
+    <section id="canaux">
+      <h2>Dossiers et canaux</h2>
+      <p>Les fichiers posés à la racine du lecteur vont dans un canal privé « Kayzen Kloud ». Chaque dossier de premier niveau a son propre canal privé, nommé « Kloud · » suivi du nom du dossier. Les sous-dossiers restent dans le canal de leur dossier de premier niveau.</p>
+      <p>Les fichiers de plus de 1 Gio sont découpés en morceaux de 1 Gio, puis reconstitués à la lecture : vous voyez un seul fichier sur le lecteur.</p>
+      <p>Les canaux sont visibles dans votre application Telegram. Évitez d'y modifier ou d'y supprimer des messages à la main : passez par le lecteur, pour que l'index reste juste.</p>
+    </section>
+
+    <section id="synchro">
+      <h2>Plusieurs PC et discussions</h2>
+      <h3>Retrouver vos fichiers sur un autre PC</h3>
+      <p>Installez Kayzen Kloud sur l'autre PC et connectez le même compte Telegram. Le lecteur reprend le contenu de vos canaux. Ensuite, chaque PC vérifie les changements toutes les 15 minutes par défaut (5, 15, 30 ou 60 minutes, écran « Synchronisation »), ou tout de suite avec « Synchroniser maintenant ».</p>
+      <h3>Les fichiers de vos discussions</h3>
+      <p>Dans l'écran « Synchronisation », cochez des discussions : leurs documents et photos apparaissent dans <code>T:\Telegram</code>, un dossier par discussion. Ce dossier est en lecture seule : vous pouvez ouvrir et copier ces fichiers, pas les modifier.</p>
+    </section>
+
+    <section id="reglages">
+      <h2>Réglages</h2>
+      <dl>
+        <dt>Lettre du lecteur</dt><dd>N'importe quelle lettre libre. Le lecteur est remonté aussitôt sur la nouvelle lettre.</dd>
+        <dt>Démarrage</dt><dd>« Lancer Kayzen Kloud avec Windows » : l'application démarre dans la zone de notification et monte le lecteur.</dd>
+        <dt>Cache</dt><dd>De 2 à 100 Go (10 Go par défaut). « Vider le cache » libère la place ; les fichiers restent dans Telegram.</dd>
+        <dt>Apparence</dt><dd>Thème de l'application.</dd>
+        <dt>Déconnexion</dt><dd>Retire ce PC de votre compte Telegram et efface la session. Si des envois sont en attente, l'application vous prévient avant.</dd>
+      </dl>
+    </section>
+
+    <section id="depannage">
+      <h2>Dépannage</h2>
+      <h3>Le lecteur ne s'affiche pas</h3>
+      <p>Vérifiez que le pilote Dokany est installé (sinon, l'écran « Lecteur » affiche « Installer Dokany »), puis cliquez sur « Monter le lecteur ». Si la lettre choisie est déjà prise par une clé USB ou un disque, choisissez-en une autre dans les réglages.</p>
+      <h3>« Paramètre incorrect » en ouvrant le lecteur</h3>
+      <p>Cela arrive si Kayzen Kloud a été fermé brutalement puis relancé aussitôt : Windows n'a pas encore libéré l'ancien lecteur. Quittez Kayzen Kloud depuis la zone de notification, attendez une dizaine de secondes, puis relancez-le.</p>
+      <h3>Les envois sont lents</h3>
+      <p>La vitesse dépend de votre connexion et de Telegram, qui peut imposer des pauses en cas d'envois nombreux ; l'application les respecte et reprend seule.</p>
+      <h3>Telegram redemande de se connecter</h3>
+      <p>La session a été fermée, par exemple depuis Telegram (Réglages, Appareils). Reconnectez-vous : vos fichiers sont toujours dans vos canaux.</p>
+      <p>Le journal technique se trouve dans <code>%LocalAppData%\Kayzen\Kloud\journal.log</code>, accessible par « Ouvrir le journal » dans l'écran « À propos ». Il ne contient ni code, ni mot de passe. Pour un signalement : <a href="mailto:contact@kayzen-lyon.fr?subject=Kayzen%20Kloud">contact@kayzen-lyon.fr</a>.</p>
+    </section>
+
+    <section id="desinstaller">
+      <h2>Désinstaller</h2>
+      <ol class="steps-list">
+        <li>Quittez Kayzen Kloud : clic droit sur son icône près de l'horloge, puis « Quitter ».</li>
+        <li>Ouvrez Paramètres, Applications, puis désinstallez « Kayzen Kloud ».</li>
+        <li>La désinstallation propose d'effacer aussi les données locales (session, cache, réglages). Vos fichiers restent dans vos canaux Telegram.</li>
+      </ol>
+      <p>Pour retirer aussi l'accès de ce PC à votre compte, déconnectez-vous dans les réglages avant de désinstaller, ou fermez la session depuis Telegram (Réglages, Appareils).</p>
+    </section>
+  </main>
+</div>
+
+<footer class="bottom"><div class="wrap"><span>© 2026 KAYZEN, Lyon</span><nav aria-label="Informations légales"><a href="documentation.html" aria-current="page">Documentation</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@kayzen-lyon.fr">Contact</a></nav></div></footer>
+</body>
+</html>

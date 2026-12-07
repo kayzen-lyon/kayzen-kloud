@@ -1,0 +1,7 @@
+{
+  "language": "fr",
+  "operator": { "country": "FR", "registered": true, "vat": false },
+  "distance_selling_to_consumers": false,
+  "online_platform": false,
+  "pages": { "legal_notice": "mentions-legales.html" }
+}

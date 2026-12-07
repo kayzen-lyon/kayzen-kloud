@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kloud.kayzen-lyon.com/sitemap.xml
