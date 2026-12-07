@@ -1,0 +1,17 @@
+# Worker privé d'envoi du formulaire de contact de kloud.kayzen-lyon.com.
+# Prérequis (une fois, dans le tableau de bord Cloudflare, zone kayzen-lyon.com) :
+#   activer Email Routing et vérifier l'adresse de destination contact@kayzen-lyon.fr.
+# Déploiement : npx wrangler deploy (depuis ce dossier).
+name = "kloud-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+FROM_ADDRESS = "formulaire-kloud@kayzen-lyon.com"
+TO_ADDRESS = "contact@kayzen-lyon.fr"
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "contact@kayzen-lyon.fr"

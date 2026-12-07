@@ -1,7 +1,7 @@
 # _headers (Cloudflare Pages)
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XNFE+0exBo38wlxUsY8o6iKrBnieFq8EhweQgD9ALOo='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
@@ -11,6 +11,16 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/kayzen.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="kayzen.vcf"
+
+/merci
+  X-Robots-Tag: noindex
+
+/envoi-impossible
+  X-Robots-Tag: noindex
 
 # Les déploiements de prévisualisation ne sont pas indexés
 https://:project.kloud-1q5.pages.dev/*

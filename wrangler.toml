@@ -1,0 +1,10 @@
+# Configuration du projet Cloudflare Pages « kloud » (site vitrine).
+# Le dossier publié est site/ ; les fonctions serveur sont dans functions/.
+name = "kloud"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+# Formulaire de contact : la fonction /api/contact transmet au Worker privé kloud-contact.
+[[services]]
+binding = "CONTACT"
+service = "kloud-contact"

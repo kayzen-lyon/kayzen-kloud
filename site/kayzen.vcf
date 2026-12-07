@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:KAYZEN
+N:KAYZEN;;;;
+ORG:KAYZEN
+TITLE:Éditeur de Kayzen Kloud\, lecteur Windows pour Telegram
+TEL;TYPE=WORK,VOICE:+33487776861
+EMAIL;TYPE=WORK:contact@kayzen-lyon.fr
+URL:https://kloud.kayzen-lyon.com/
+URL:https://www.kayzen-lyon.com
+ADR;TYPE=WORK:;;6 Rue de Bourgogne;Lyon;;69009;France
+GEO:45.7758039;4.8051837
+NOTE:Kayzen Kloud\, logiciel gratuit pour Windows. Lun-Ven 9h-19h.
+END:VCARD
