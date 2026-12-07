@@ -13,5 +13,5 @@
   Cache-Control: public, max-age=604800
 
 # Les déploiements de prévisualisation ne sont pas indexés
-https://:project.kloud.pages.dev/*
+https://:project.kloud-1q5.pages.dev/*
   X-Robots-Tag: noindex
