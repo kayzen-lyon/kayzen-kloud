@@ -83,7 +83,7 @@
     const pImg = $('[data-mega-preview] img', mega), pT = $('[data-mp-title]', mega), pD = $('[data-mp-desc]', mega), pBox = $('[data-mega-preview]', mega);
     const show = (a) => {
       $$('a[data-prev]', mega).forEach((x) => x.classList.toggle('text-foreground', x === a));
-      const src = `assets/shots/${a.dataset.prev}.webp`;
+      const src = `assets/shots/${a.dataset.prev}.webp?v=clair`;
       if (!pImg.src.endsWith(src)) pImg.src = src;
       pT.textContent = a.textContent; pD.textContent = a.dataset.desc;
       pBox.classList.remove('mega-preview'); void pBox.offsetWidth; pBox.classList.add('mega-preview');
