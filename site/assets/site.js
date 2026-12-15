@@ -114,6 +114,30 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel && !panel.hidden) setMenu(false); });
   addEventListener('resize', () => { if (innerWidth >= 1024 && panel && !panel.hidden) setMenu(false); });
 
+  /* ── Sélecteur de langue : Échap ferme, flèches parcourent, clic extérieur ferme ── */
+  const L = $('[data-lang]');
+  if (L) {
+    const lb = $('[data-lang-btn]', L), lm = $('#lang-menu', L);
+    const setLang = (open, focus) => {
+      lm.hidden = !open; lb.setAttribute('aria-expanded', String(open));
+      if (open) { const a = $('[role=menuitem]', lm); a && a.focus(); } else if (focus) lb.focus();
+    };
+    lb.addEventListener('click', () => setLang(lm.hidden));
+    document.addEventListener('mousedown', (e) => { if (!lm.hidden && !L.contains(e.target)) setLang(false); });
+    L.addEventListener('focusout', (e) => { if (!lm.hidden && e.relatedTarget && !L.contains(e.relatedTarget)) setLang(false); });
+    document.addEventListener('keydown', (e) => {
+      if (lm.hidden) return;
+      if (e.key === 'Escape') { setLang(false, true); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const items = $('[role=menuitem]', lm); if (!items.length) return;
+      e.preventDefault();
+      const at = items.indexOf(document.activeElement), n = e.key === 'ArrowDown' ? at + 1 : at - 1;
+      items[(n + items.length) % items.length].focus();
+    });
+    // Tant que seul le français existe, le choix courant referme simplement le menu.
+    $('[role=menuitem][aria-current=true]', lm).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setLang(false, true); }));
+  }
+
   /* ── Panneau d'accessibilité (clé « kayzen-a11y », mêmes réglages) ── */
   const A = $('[data-a11y]'), aBtn = $('[data-a11y-btn]'), aPanel = $('#a11y-panel');
   const sizes = ['100%', '112%', '125%'], names = ['Normal', 'Grand', 'Très grand'];
