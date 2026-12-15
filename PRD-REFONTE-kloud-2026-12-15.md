@@ -29,7 +29,7 @@ Même enveloppe que www, mentions identiques à celles du groupe, contenu France
 
 ## Décisions prises (sans question à Tarek, avec leur justification)
 - **Base** : `main`. C'est la branche publiée (comparaison du HTML en ligne).
-- **Sélecteur de langue** : affiché dans l'en-tête et le menu mobile, avec le seul français pour le moment. Raison : la consigne exige un sélecteur et interdit de proposer une langue sans contenu ; la liste vient d'une seule configuration (`assets/langs.js`) pour qu'une vague dédiée n'ait qu'à y ajouter une entrée.
+- **Sélecteur de langue** : affiché dans l'en-tête et le menu mobile, avec le seul français pour le moment. Raison : la consigne exige un sélecteur et interdit de proposer une langue sans contenu ; la liste est écrite dans le gabarit commun (menu `#lang-menu` de chaque page) : une vague dédiée y ajoutera une entrée par langue.
 - **Second appel à l'action** : le téléchargement reste premier (appel à l'action principal du produit) ; « Réserver un échange de 30 min » le remplace en second dans le héros et le bandeau final (https://www.kayzen-lyon.com/rendez-vous). Le lien « Lire la documentation » reste dans la navigation et le pied de page.
 - **Devis** : « Obtenir mon devis » (https://www.kayzen-lyon.com/#devis) figure dans la bande « Le groupe KAYZEN » du méga-menu, pas dans le héros (Kloud est gratuit : deux boutons au plus).
 - **Adresse** : locaux (6 Rue de Bourgogne, 69009 Lyon) pour la carte de contact et le JSON-LD ; siège (6 rue Pierre Termier) dans les seules pages juridiques.
