@@ -129,13 +129,13 @@
       if (lm.hidden) return;
       if (e.key === 'Escape') { setLang(false, true); return; }
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      const items = $('[role=menuitem]', lm); if (!items.length) return;
+      const items = $$('[role=menuitem]', lm); if (!items.length) return;
       e.preventDefault();
       const at = items.indexOf(document.activeElement), n = e.key === 'ArrowDown' ? at + 1 : at - 1;
       items[(n + items.length) % items.length].focus();
     });
     // Tant que seul le français existe, le choix courant referme simplement le menu.
-    $('[role=menuitem][aria-current=true]', lm).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setLang(false, true); }));
+    $$('[role=menuitem][aria-current=true]', lm).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setLang(false, true); }));
   }
 
   /* ── Panneau d'accessibilité (clé « kayzen-a11y », mêmes réglages) ── */
