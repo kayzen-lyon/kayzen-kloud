@@ -91,3 +91,6 @@ img.img-ready{transition:filter .6s cubic-bezier(.16,1,.3,1),opacity .6s cubic-b
 .grp-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 .grp-mlink{display:flex;align-items:center;min-height:44px;padding:.5rem .875rem;border:1px solid hsl(var(--border));border-radius:1rem;background:hsl(var(--card));font-family:Outfit,Outfit Fallback,system-ui,sans-serif;font-weight:600;font-size:.875rem;color:hsl(var(--foreground))}
 .grp-mlink:hover,.grp-mlink:focus-visible{border-color:hsl(var(--primary));color:hsl(var(--primary))}
+
+/* Pied de page : nom de marque en deux couleurs lisible sur le marine (>= 4,5:1) */
+footer .text-white>.text-primary{color:hsl(15 72% 58%)}
