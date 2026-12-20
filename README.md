@@ -1,4 +1,17 @@
-# Kayzen Kloud
+<h1 align="center">Kayzen Kloud</h1>
+
+<p align="center"><b>Votre compte Telegram en lecteur Windows : un disque T: dans l'Explorateur, rangé dans des canaux privés de votre compte. Gratuit, sans abonnement, sans serveur KAYZEN.</b></p>
+
+<p align="center">
+  <a href="https://kloud.kayzen-lyon.com"><img src="https://img.shields.io/badge/Site-kloud.kayzen--lyon.com-B7481F" alt="Site : kloud.kayzen-lyon.com"></a>
+  <a href="https://kloud.kayzen-lyon.com"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-gratuit-B7481F" alt="Télécharger : gratuit"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/Licence-FSL--1.1--ALv2-1F3B61" alt="Licence : FSL-1.1-ALv2"></a>
+  <a href="https://kloud.kayzen-lyon.com"><img src="https://img.shields.io/badge/Plateformes-Windows%2010%20%C2%B7%2011-0BBE6D" alt="Plateformes : Windows 10 · 11"></a>
+</p>
+
+<p align="center">
+  <a href="https://kloud.kayzen-lyon.com"><img src="docs/captures/apercu-site.png" alt="Capture d'écran du site Kayzen Kloud" width="860"></a>
+</p>
 
 Kayzen Kloud transforme votre compte Telegram en lecteur Windows. Un lecteur (par défaut `T:`) apparaît dans l'Explorateur, et ce que vous y déposez est rangé dans des canaux privés de votre compte Telegram.
 
@@ -74,3 +87,13 @@ Données locales : `%LocalAppData%\Kayzen\Kloud` (session, index, cache, envois 
 ## Licence
 
 Functional Source License 1.1 (FSL-1.1-ALv2) : voir [LICENSE.md](LICENSE.md). Composants tiers : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Kayzen Kloud n'est ni affilié à Telegram ni approuvé par Telegram.
+
+---
+
+<!-- kayzen-ecosysteme -->
+## Écosystème KAYZEN
+
+Ce projet fait partie des outils publiés par [KAYZEN](https://www.kayzen-lyon.com), agence web et studio produit à Lyon (Tarek Belhadj).
+Autres outils : [Kleaner](https://kleaner.kayzen-lyon.com) (nettoyeur PC) · [KAYZEN Flux](https://flux.kayzen-lyon.com) (vidéos et musiques) · [DocuSûr](https://docusur.kayzen-lyon.com) (PDF locaux) · [Kreate](https://kreate.kayzen-lyon.com) (DESIGN.md) · [Konsent](https://konsent.kayzen-lyon.com) (audit RGPD) · [Kloud](https://kloud.kayzen-lyon.com) (Telegram en lecteur) · [Sillage](https://sillage.kayzen-lyon.com) (audience sans cookie) · [Nexus](https://nexus.kayzen-lyon.com) (SEO et IA) · [Sentinel](https://sentinel.kayzen-lyon.com) (pentest IA) · [Omnillink](https://omnillink.kayzen-lyon.com) (API de liens) · [Kosmos](https://kosmos.kayzen-lyon.com) (astronomie).
+
+Un site, une application ou un outil sur mesure ? [Parlons-en](https://www.kayzen-lyon.com/contact) · contact@kayzen-lyon.fr
