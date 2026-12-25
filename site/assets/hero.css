@@ -1,0 +1,26 @@
+/* Héro de l'accueil : la scène du lecteur (hero.js). */
+.scene { position: relative; aspect-ratio: 640 / 565; width: min(100%, max(32rem, (100svh - 23rem) * 1.13)); margin-inline: auto; }
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene canvas { touch-action: pan-y; }
+.scene canvas.sur-fichier { cursor: grab; }
+.scene canvas.tient { cursor: grabbing; }
+.scene-active img { visibility: hidden; }
+.scene-fichiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .75rem; }
+.scene-fichiers button, .scene-reglages button {
+  border: 1px solid hsl(var(--border-strong)); background: hsl(var(--card)); color: hsl(var(--foreground));
+  font-family: Outfit, system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.scene-fichiers button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 3.5rem; padding: .5rem .875rem; border-radius: 1rem; text-align: left; font-size: .875rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.scene-fichiers small { font-size: .8125rem; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.scene-fichiers button:hover:not([aria-disabled="true"]), .scene-reglages button:hover { background: hsl(var(--muted)); }
+.scene-fichiers button[aria-disabled="true"] { border-color: hsl(var(--border)); background: hsl(var(--muted)); cursor: default; }
+.scene-reglages { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .75rem; min-height: 3rem; }
+.scene-reglages p { flex: 1; font-size: .9375rem; line-height: 1.5; color: hsl(var(--foreground)); }
+.scene-reglages button { flex-shrink: 0; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; font-size: .875rem; font-weight: 600; }
+.no-js .scene-reglages, .no-js .scene-fichiers { display: none; }
+@media (max-width: 479.98px) { .scene-fichiers button { padding: .5rem .625rem; } }
+/* Écran de 1024 px : le texte part du haut, la pastille d'accessibilité tombe entre les boutons et les étiquettes. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  section[aria-labelledby="hero-title"] > [data-reveal] { align-items: start; }
+  section[aria-labelledby="hero-title"] ul { margin-top: 3rem; }
+}
