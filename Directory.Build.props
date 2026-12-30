@@ -12,7 +12,7 @@
     <Product>Kayzen Kloud</Product>
     <Authors>Kayzen</Authors>
     <Copyright>Copyright (c) 2026 Kayzen</Copyright>
-    <Version>0.1.0-dev</Version>
+    <Version>0.1.1</Version>
     <NeutralLanguage>fr-FR</NeutralLanguage>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
